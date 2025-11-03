@@ -1,0 +1,205 @@
+/* ===== MENU PRINCIPAL ===== */
+.menu {
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+/* Botón toggle (solo visible en móvil) */
+.menu-toggle {
+  display: none;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 15px var(--shadow-accent);
+  transition: all 0.3s ease;
+  z-index: 1001;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px var(--shadow-accent);
+}
+
+/* Overlay cuando el menú está abierto */
+.menu-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
+
+/* Lista del menú */
+.menu-list {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  padding: 8px 20px;
+  margin: 0;
+  gap: 20px;
+
+  /* Glassmorphism adaptado al tema */
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 50px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 15px var(--shadow-accent);
+  transition: all 0.3s ease;
+}
+
+/* Items */
+.menu-list li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Botones */
+.menu-list button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 150px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0 15px;
+}
+
+/* Iconos */
+.menu-list button svg {
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.menu-list button:hover {
+  color: var(--accent-light);
+  transform: scale(1.1);
+}
+
+.menu-list button:hover svg {
+  filter: drop-shadow(0 0 8px var(--accent-light));
+}
+
+/* Tooltip */
+.menu-list button[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.menu-list button:hover[data-tooltip]::after {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .menu {
+    top: 15px;
+  }
+
+  .menu-list {
+    gap: 15px;
+    padding: 6px 15px;
+  }
+
+  .menu-list button {
+    min-width: 100px;
+    height: 38px;
+    font-size: 15px;
+  }
+
+  .menu-list button svg {
+    font-size: 18px;
+  }
+}
+
+/* Móviles - Solo iconos */
+@media (max-width: 480px) {
+  .menu-overlay {
+    display: none;
+  }
+
+  .menu-overlay.active {
+    display: block;
+  }
+
+  .menu-list {
+    gap: 10px;
+    padding: 4px 8px;
+  }
+
+  .menu-text {
+    display: none;
+  }
+
+  .menu-list button {
+    min-width: 35px;
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border-radius: 50%;
+    gap: 0;
+  }
+
+  .menu-list button svg {
+    font-size: 18px;
+  }
+
+  .menu-list button:active[data-tooltip]::after {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 380px) {
+  .menu-list {
+    gap: 8px;
+    padding: 6px 10px;
+  }
+
+  .menu-list button {
+    min-width: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu-list button svg {
+    font-size: 18px;
+  }
+}

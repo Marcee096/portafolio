@@ -1,0 +1,68 @@
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Grid de fondo */
+.grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: -2;
+}
+
+h1{
+  color: white;
+}
+
+.proyectos-page{
+  background-color: var(--bg-primary);
+}
+.app-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 2rem 2rem;
+  z-index: 1000;
+}
+
+.App.light .connection-line div {
+  background-color: var(--line-color-light);
+}
+
+.App.dark .connection-line div {
+  background-color: var(--line-color-dark);
+}
+
+/* Opcionalmente podés animarlas */
+.connection-line div {
+  transition: background-color 0.3s ease;
+}
+/* Ajustar el contenido principal para compensar el header fijo */
+.App section {
+  padding-top: 80px; /* Espacio para el header */
+}
+
+.App section:first-of-type {
+  padding-top: 0; /* El home no necesita padding extra */
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: 0.8rem 1rem;
+  }
+  
+  .App section {
+    padding-top: 70px;
+  }
+}

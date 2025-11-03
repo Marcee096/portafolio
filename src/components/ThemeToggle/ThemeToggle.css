@@ -1,0 +1,121 @@
+.theme-toggle {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-primary);
+  box-shadow: 0 4px 15px var(--shadow-light);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--shadow-medium);
+  border-color: var(--border-accent);
+}
+
+.toggle-track {
+  width: 60px;
+  height: 30px;
+  background: var(--bg-secondary);
+  border-radius: 50px;
+  position: relative;
+  border: 1px solid var(--border-primary);
+  overflow: hidden;
+}
+
+.toggle-thumb {
+  width: 26px;
+  height: 26px;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px var(--shadow-medium);
+}
+
+/* Posición del thumb según el tema */
+[data-theme="light"] .toggle-thumb {
+  transform: translateX(30px);
+}
+
+[data-theme="dark"] .toggle-thumb {
+  transform: translateX(0px);
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  color: white;
+  position: absolute;
+  transition: all 0.3s ease;
+}
+
+.sun-icon {
+  opacity: 0;
+  transform: rotate(180deg) scale(0.5);
+}
+
+.moon-icon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* Estados de los iconos según el tema */
+[data-theme="light"] .sun-icon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+[data-theme="light"] .moon-icon {
+  opacity: 0;
+  transform: rotate(180deg) scale(0.5);
+}
+
+/* Efectos adicionales */
+.theme-toggle:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px var(--shadow-light);
+}
+
+.theme-toggle:focus {
+  outline: none;
+  box-shadow: 
+    0 8px 25px var(--shadow-medium),
+    0 0 0 3px var(--accent-hover);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .theme-toggle {
+    padding: 6px;
+  }
+  
+  .toggle-track {
+    width: 50px;
+    height: 26px;
+  }
+  
+  .toggle-thumb {
+    width: 22px;
+    height: 22px;
+  }
+  
+  [data-theme="light"] .toggle-thumb {
+    transform: translateX(24px);
+  }
+  
+  .icon {
+    width: 12px;
+    height: 12px;
+  }
+}

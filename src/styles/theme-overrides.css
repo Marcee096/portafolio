@@ -1,0 +1,20 @@
+
+
+/* TEMA CLARO - SOBRESCRITURA ESPECÍFICA */
+[data-theme="light"] body {
+  color:#0a0a0f;
+  background: linear-gradient(135deg, #fefeff 0%, #e2e8f0 50%, #cbd5e1 100%) !important;
+}
+
+[data-theme="light"] .App {
+  background: transparent !important;
+}
+
+/* TEMA OSCURO - SOBRESCRITURA ESPECÍFICA */
+[data-theme="dark"] body {
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%) !important;
+}
+
+[data-theme="dark"] .App {
+  background: transparent !important;
+}

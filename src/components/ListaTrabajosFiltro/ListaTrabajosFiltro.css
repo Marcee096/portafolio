@@ -1,0 +1,198 @@
+/* === CONTENEDOR PRINCIPAL === */
+.lista-trabajos {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  min-height: 100vh;
+  color: var(--text-primary);
+  
+}
+
+/* === TÍTULO === */
+.titulo {
+  font-size: 2.1rem;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 2rem;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+/* === ANIMACIONES === */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === SEPARADORES === */
+hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--border-primary), transparent);
+  margin: 2rem 0;
+}
+
+/* === CONTENEDOR DE FILTROS === */
+.lista-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--bg-glass);
+  box-shadow: 0 4px 6px var(--shadow-light);
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* === BOTONES DE FILTRO === */
+.filtro-btn {
+  padding: 0.3rem 1rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: capitalize;
+  box-shadow: 0 2px 4px var(--shadow-light);
+}
+
+.filtro-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px var(--shadow-medium);
+}
+
+.filtro-btn:active {
+  transform: translateY(0);
+}
+
+/* === BOTÓN ACTIVO === */
+.filtro-btn.active {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  color: var(--text-on-accent, #fff);
+  border-color: transparent;
+  box-shadow: 0 4px 12px var(--shadow-strong);
+}
+
+.filtro-btn.active:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow-strong);
+}
+
+/* === LISTA DE TRABAJOS === */
+.trabajos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  color: var(--text-secondary);
+}
+
+.trabajos-lista li {
+  transition: transform 0.3s ease;
+}
+
+/* === ESTADOS VACÍOS === */
+.trabajos-lista:empty::after {
+  content: 'No hay proyectos disponibles';
+  display: block;
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted, #718096);
+  font-size: 1.125rem;
+  font-weight: 500;
+  grid-column: 1 / -1;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  .lista-trabajos {
+    padding: 2rem 1.5rem;
+  }
+
+  .titulo {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .lista-trabajos {
+    padding: 1.5rem 1rem;
+  }
+
+  .titulo {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .lista-filtros {
+    padding: 1rem;
+    gap: 0.5rem;
+  }
+
+  .filtro-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.813rem;
+  }
+
+  hr {
+    margin: 1.5rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .titulo {
+    font-size: 1.75rem;
+  }
+
+  .lista-filtros {
+    justify-content: flex-start;
+  }
+
+  .filtro-btn {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* === ANIMACIÓN DE CARGA === */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.trabajos-lista.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* === ACCESIBILIDAD === */
+.filtro-btn:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+/* === SMOOTH SCROLLING === */
+html {
+  scroll-behavior: smooth;
+}
+
+/* === TRANSICIONES SUAVES === */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}

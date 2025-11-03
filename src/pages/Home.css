@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: var(--bg-gradient, linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%));
+  overflow-x: hidden;
+  color: var(--text-primary);
+}
+
+/* ----- Contenedor principal ----- */
+.home-container {
+  height: 100vh;
+  width: 100%;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* ----- Íconos laterales ----- */
+.sidebar-icons {
+  position: fixed;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 10;
+}
+
+.icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.sidebar-icons .icon-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-glass);
+  border: 2px solid var(--border-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sidebar-icons .icon-circle:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-secondary);
+  transform: scale(1.1);
+}
+
+/* ----- Texto ----- */
+h3 {
+  color: var(--text-secondary);
+  padding-bottom: 10px;
+}
+
+/* ----- Animaciones ----- */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ----- Descripción ----- */
+.description-text {
+  position: relative;
+  width: 250px;
+  height: 300px;
+  z-index: 10;
+  margin: 20px auto 0;
+  color: var(--text-secondary);
+}
+
+/* ----- Encabezado principal ----- */
+.home-content h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  text-align: start;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* ----- Imagen ----- */
+.home-container img {
+  width: 320px;
+  height: 360px;
+  border-bottom: 4px double var(--accent-secondary);
+  object-fit: cover;
+  animation: fadeIn 0.6s ease-out;
+  filter: contrast(1.1);
+  border-radius: var(--radius-xl, 16px);
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  margin-left: 50px;
+}
+
+/* ----- Párrafos ----- */
+.home-content p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  max-width: 550px;
+  font-weight: 300;
+  animation: fadeIn 1s ease-out 0.4s both;
+}
+
+/* ----- Botón de contacto ----- */
+.btn-contact {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-on-accent, white);
+  width: 150px;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  border: none;
+  border-radius: 25px;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: fadeIn 1s ease-out 0.6s both;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px var(--shadow-light);
+}
+
+.btn-contact:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px var(--shadow-dark);
+}
+
+/* ----- Responsividad ----- */
+@media (max-width: 1024px) {
+  .home-container {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 20px;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .home-left {
+    padding: 0 20px;
+    margin-bottom: 2rem;
+    text-align: center;
+    width: 100%;
+    order: 2;
+  }
+
+  .image-container {
+    margin: 0 auto 2rem auto;
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-content h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .home-container{
+    padding-top: 100px;
+  }
+  .home-container p {
+    font-size: 15px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    max-width: 350px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-contact {
+    width: 120px;
+    font-size: 0.9rem;
+    margin: 1rem auto 0;
+  }
+
+  .image-container img {
+    width: 220px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-content h1 {
+    font-size: 1.7rem;
+  }
+
+  .home-container{
+    padding-top: 100px;
+  }
+  .image-container img {
+    width: 180px;
+    height: 240px;
+  }
+
+  .home-container p {
+    font-size: 14px;
+  }
+
+  .sidebar-icons {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-content h1 {
+    font-size: 1.5rem;
+  }
+
+  .home-container{
+    padding-top: 100px;
+  }
+  .image-container img {
+    width: 160px;
+    height: 220px;
+  }
+
+  .home-container p {
+    font-size: 13px;
+  }
+}
